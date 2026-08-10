@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 감성 분석 서비스 - Sentiment AI</title>
+  <meta name="description" content="텍스트의 감성을 AI가 신속하고 정확하게 분석해 드립니다.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 상단 흰색 내비게이션 바 -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="#">Sentiment AI</a>
+      </div>
+      <nav class="nav-menu">
+        <a href="#hero">홈</a>
+        <a href="#analyzer">분석하기</a>
+        <a href="#about">소개</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#analyzer" class="btn btn-primary">지금 분석하기</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 히어로 섹션 (어두운 네이비 계열) -->
+  <section id="hero" class="hero-section">
+    <div class="hero-container">
+      <h1 class="hero-title">당신의 문장 속에 담긴<br><span class="highlight">감정의 깊이</span>를 분석합니다</h1>
+      <p class="hero-subtitle">인공지능이 텍스트를 분석하여 긍정, 부정, 중립 감성과 신뢰도 점수를 명확한 이유와 함께 제시합니다.</p>
+    </div>
+  </section>
+
+  <!-- 메인 분석 인터페이스 섹션 -->
+  <main id="analyzer" class="analyzer-section">
+    <div class="analyzer-card">
+      <h2 class="card-title">텍스트 감성 분석</h2>
+      <p class="card-description">분석하고 싶은 문장이나 리뷰를 입력해 보세요. (최대 2,000자)</p>
+      
+      <form id="sentiment-form" class="sentiment-form">
+        <div class="input-group">
+          <textarea 
+            id="text-input" 
+            name="text" 
+            rows="6" 
+            placeholder="여기에 분석할 텍스트를 입력해 주세요... (예: 오늘 새로 오픈한 카페에 다녀왔는데 분위기도 너무 좋고 커피도 아주 맛있었어요!)" 
+            maxlength="2000"
+            required
+          ></textarea>
+          <div class="char-count">
+            <span id="current-length">0</span> / 2,000자
+          </div>
+        </div>
+
+        <!-- 에러 메시지 상자 -->
+        <div id="error-box" class="error-box hidden" role="alert">
+          <span id="error-message"></span>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn btn-submit">
+          <span class="btn-text">감성 분석 시작하기</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </form>
+
+      <!-- 분석 결과 표시 영역 -->
+      <div id="result-box" class="result-box hidden">
+        <div class="result-header">
+          <span class="result-badge" id="sentiment-badge">긍정적</span>
+          <div class="confidence-score">
+            <span class="score-label">신뢰도</span>
+            <span class="score-value" id="confidence-value">0%</span>
+          </div>
+        </div>
+
+        <div class="confidence-bar-container">
+          <div class="confidence-bar" id="confidence-bar"></div>
+        </div>
+
+        <div class="result-reason-container">
+          <h3>AI 분석 이유</h3>
+          <p id="reason-text">문장의 문맥을 분석하는 중입니다...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <p>&copy; 2026 Sentiment AI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
