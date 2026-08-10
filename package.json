@@ -1,0 +1,13 @@
+{
+  "name": "sentiment-analyzer",
+  "version": "1.0.0",
+  "description": "AI 감성 분석 웹 서비스",
+  "main": "api/analyze.js",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.8",
+    "openai": "^4.33.0"
+  }
+}
